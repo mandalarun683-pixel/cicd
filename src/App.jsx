@@ -4,12 +4,28 @@ import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([
-    { id: 1, title: "Learn Linux fundamentals", completed: true },
-    { id: 2, title: "Understand Git and GitHub", completed: false },
-    { id: 3, title: "Learn Docker basics", completed: false },
+    {
+      id: 1,
+      title: "Learn Linux fundamentals",
+      completed: true,
+      priority: "high",
+    },
+    {
+      id: 2,
+      title: "Understand Git and GitHub",
+      completed: false,
+      priority: "medium",
+    },
+    {
+      id: 3,
+      title: "Learn Docker basics",
+      completed: false,
+      priority: "low",
+    },
   ]);
 
   const [newTask, setNewTask] = useState("");
+  const [newPriority, setNewPriority] = useState("medium");
   const [filter, setFilter] = useState("all");
 
   // Add a new task
@@ -22,10 +38,12 @@ function App() {
       id: Date.now(),
       title: newTask.trim(),
       completed: false,
+      priority: newPriority,
     };
 
     setTasks([...tasks, task]);
     setNewTask("");
+    setNewPriority("medium");
   }
 
   // Mark task as completed or pending
@@ -65,7 +83,9 @@ function App() {
         <div className="nav-item active">Dashboard</div>
         <div className="nav-item">My Tasks</div>
         <div className="nav-item">Settings</div>
-        <div className="sidebar-footer">DevOps Learning Project</div>
+        <div className="sidebar-footer">
+          DevOps Learning Project
+        </div>
       </aside>
 
       <main className="main-content">
@@ -102,8 +122,22 @@ function App() {
               type="text"
               placeholder="Enter a new task..."
               value={newTask}
-              onChange={(event) => setNewTask(event.target.value)}
+              onChange={(event) =>
+                setNewTask(event.target.value)
+              }
             />
+
+            <select
+              value={newPriority}
+              onChange={(event) =>
+                setNewPriority(event.target.value)
+              }
+            >
+              <option value="low">Low Priority</option>
+              <option value="medium">Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+
             <button type="submit">Add Task</button>
           </form>
 
@@ -131,10 +165,15 @@ function App() {
                       checked={task.completed}
                       onChange={() => toggleTask(task.id)}
                     />
+
                     <span className={task.completed ? "done" : ""}>
                       {task.title}
                     </span>
                   </label>
+
+                  <span className={`priority ${task.priority}`}>
+                    {task.priority.toUpperCase()}
+                  </span>
 
                   <button
                     className="delete-button"
