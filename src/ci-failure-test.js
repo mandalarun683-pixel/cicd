@@ -1,3 +1,3 @@
 const message = "Testing CI failure";
 
-console.log(mesage);
+console.log(message);
